@@ -28,7 +28,7 @@ Prérequis : [Rust](https://rustup.rs) et **ffmpeg** (`brew install ffmpeg`),
 nécessaire pour fusionner les flux vidéo et audio séparés.
 
 ```bash
-git clone https://github.com/<toi>/youtube-downloader.git
+git clone https://github.com/Nexgear75/youtube-downloader.git
 cd youtube-downloader
 cargo install --path .
 ```
@@ -104,6 +104,14 @@ preferred_quality = "1080"
 
 ## Notes
 
+- **Sous-titres auto-générés** : YouTube les nomme `en-en`, `fr-en`
+  (« traduit depuis l'anglais »), pas `fr`. `ytd` fait la correspondance
+  automatiquement quand la piste est annoncée. Mais yt-dlp ne liste pas
+  toujours les pistes auto-traduites dans ses métadonnées : si `--subs fr`
+  répond « aucun sous-titre », vérifie les codes exacts avec
+  `yt-dlp --list-subs <URL>` et passe-les tels quels (`--subs fr-en`).
+- Un sous-titre indisponible ne fait jamais perdre la vidéo : `ytd` réessaie
+  une fois sans les sous-titres et te le signale.
 - **Ctrl-C** arrête proprement et tue les processus enfants. yt-dlp conserve ses
   fichiers `.part` : relancer la même commande reprend là où ça s'est arrêté.
 - `YTD_YTDLP_PATH=/chemin/vers/yt-dlp` impose ton propre binaire au lieu de
