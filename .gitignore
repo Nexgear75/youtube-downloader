@@ -1,0 +1,6 @@
+/target
+*.part
+*.ytdl
+*.failed.txt
+.DS_Store
+ruvector.db
